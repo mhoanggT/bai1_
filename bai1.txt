@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Trang đăng nhập sinh viên</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+        }
+        .container {
+            width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+        button {
+            margin-top: 15px;
+            width: 100%;
+            padding: 10px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        img {
+            margin-top: 10px;
+            max-width: 100%;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Đăng nhập sinh viên</h2>
+
+    <form>
+        <label>Họ và tên</label>
+        <input type="text" placeholder="Nhập họ tên" required>
+
+        <label>MSSV</label>
+        <input type="text" placeholder="Nhập MSSV" required>
+
+        <label>Ngày sinh</label>
+        <input type="date" required>
+
+        <label>Chọn hình ảnh</label>
+        <input type="file" accept="image/*" onchange="previewImage(event)">
+
+        <img id="preview">
+
+        <button type="submit">Đăng nhập</button>
+    </form>
+</div>
+
+<script>
+    function previewImage(event) {
+        const img = document.getElementById("preview");
+        img.src = URL.createObjectURL(event.target.files[0]);
+        img.style.display = "block";
+    }
+</script>
+
+</body>
+</html>
